@@ -14,6 +14,6 @@
 `Chatbot` external object definition
 ------------------------------------
 
-Chatbot API
+Chatbot REST API
 
 

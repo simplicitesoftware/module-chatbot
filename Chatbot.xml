@@ -9,6 +9,7 @@
 		<mdl_prefix/>
 		<mdl_url><![CDATA[{
     "origin": {"uri": "https://github.com/simplicitesoftware/module-chatbot.git"},
+    "branch": "main",
     "type": "git",
     "export": {
         "format": "xml",
@@ -16,7 +17,13 @@
     }
 }]]></mdl_url>
 		<mdl_type>C</mdl_type>
-		<mdl_comment/>
+		<mdl_comment><![CDATA[Chatbot
+-------
+
+This is a very basic chatbot example.
+
+The business logic can be implemented in the `reply` private method of the `Chatbot`
+REST API external object.]]></mdl_comment>
 	</data>
 </object>
 <object>
@@ -49,7 +56,7 @@
 		<obe_nature>com_simplicite_webapp_services_RESTServiceExternalObject</obe_nature>
 		<obe_url/>
 		<obe_settings/>
-		<obe_comment><![CDATA[Chatbot API]]></obe_comment>
+		<obe_comment><![CDATA[Chatbot REST API]]></obe_comment>
 		<obe_help/>
 		<obe_class/>
 		<obe_script_id>src/com/simplicite/extobjects/Chatbot/Chatbot.java</obe_script_id>
