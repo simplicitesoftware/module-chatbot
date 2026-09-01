@@ -7,13 +7,13 @@
         return div.innerHTML;
     }
 
-    const ICON_CHAT = `<svg class="chatbot-icon chatbot-icon-chat" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 12c0-4.42 3.58-8 8-8s8 3.58 8 8-3.58 8-8 8c-1.13 0-2.2-.23-3.17-.66L4 20l1.02-4.5C4.38 14.5 4 13.29 4 12Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
-    const ICON_CLOSE = `<svg class="chatbot-icon chatbot-icon-close" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+    const ICON_CHAT = '<svg class="chatbot-icon chatbot-icon-chat" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 12c0-4.42 3.58-8 8-8s8 3.58 8 8-3.58 8-8 8c-1.13 0-2.2-.23-3.17-.66L4 20l1.02-4.5C4.38 14.5 4 13.29 4 12Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+    const ICON_CLOSE = '<svg class="chatbot-icon chatbot-icon-close" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
     const ICON_XSMALL = `<svg class="chatbot-icon chatbot-icon-xsmall" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
-    const ICON_SEND = `<svg class="chatbot-icon chatbot-icon-send" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 10l14-7-5.5 14-2.5-5.5L3 10Z" fill="currentColor"/></svg>`;
+    const ICON_SEND = '<svg class="chatbot-icon chatbot-icon-send" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 10l14-7-5.5 14-2.5-5.5L3 10Z" fill="currentColor"/></svg>';
 
     function icon(name) {
-        return { chat: ICON_CHAT, close: ICON_CLOSE, xsmall: ICON_XSMALL, send: ICON_SEND }[name] || "";
+        return { chat: ICON_CHAT, close: ICON_CLOSE, xsmall: ICON_XSMALL, send: ICON_SEND }[name] || '';
     }
 
     function init(options) {
@@ -40,20 +40,20 @@
                     <span class="chatbot-status-dot" aria-hidden="true"></span>
                     <div class="chatbot-header-text">
                         <div class="chatbot-title">${escapeHtml(opts.title)}</div>
-                        ${opts.subtitle ? `<div class="chatbot-subtitle">${escapeHtml(opts.subtitle)}</div>` : ""}
+                        ${opts.subtitle ? `<div class="chatbot-subtitle">${escapeHtml(opts.subtitle)}</div>` : ''}
                     </div>
-                    <button class="chatbot-close-btn" type="button" aria-label="Close chat">${icon("xsmall")}</button>
+                    <button class="chatbot-close-btn" type="button" aria-label="Close chat">${icon('xsmall')}</button>
                 </div>
                 <div class="chatbot-messages" aria-live="polite"></div>
                 <form class="chatbot-footer">
                     <textarea class="chatbot-input" rows="1" placeholder="${escapeHtml(opts.placeholder)}" aria-label="Message"></textarea>
-                    <button class="chatbot-send-btn" type="submit" aria-label="Send message" disabled>${icon("send")}</button>
+                    <button class="chatbot-send-btn" type="submit" aria-label="Send message" disabled>${icon('send')}</button>
                 </form>
             </div>
             <button class="chatbot-launcher" type="button" aria-label="${escapeHtml(opts.title)}" aria-expanded="false">
-                ${icon("chat")}
-                ${icon("close")}
-                ${opts.unreadOnStart > 0 ? `<span class="chatbot-badge">${opts.unreadOnStart}</span>` : ""}
+                ${icon('chat')}
+                ${icon('close')}
+                ${opts.unreadOnStart > 0 ? `<span class="chatbot-badge">${opts.unreadOnStart}</span>` : ''}
             </button>
         `;
 
@@ -92,7 +92,7 @@
             if (on && !typingEl) {
                 typingEl = document.createElement('div');
                 typingEl.className = 'chatbot-row chatbot-agent';
-                typingEl.innerHTML = `<div class="chatbot-typing"><span></span><span></span><span></span></div>`;
+                typingEl.innerHTML = '<div class="chatbot-typing"><span></span><span></span><span></span></div>';
                 messages.appendChild(typingEl);
                 scrollToBottom();
             } else if (!on && typingEl) {
