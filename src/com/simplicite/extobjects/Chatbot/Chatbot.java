@@ -13,16 +13,25 @@ public class Chatbot extends com.simplicite.webapp.services.RESTServiceExternalO
 	private static final long serialVersionUID = 1L;
 
 	private String reply(String msg) {
-		// You can implement your custom business logic here:
+		// You can implement your custom business logic here,
+		// e.g.:
+		// - call an external AI service for an automated reply
+		// - request a manual reply from another user
+		// - store the messages & replies for traceability
+		// - etc.
 		return Tool.isEmpty(msg)
 			? "You said nothing :-("
-			: "At " + new java.util.Date().toString() +  " you said " + msg + "!";
+			: "At " + new java.util.Date().toString() + ", you said \"" + msg + "\"";
 	}
 
 	@Override
-	public Object post(Parameters params) throws HTTPException {
-		String msg = params.getParameter("message", "");
-		String rep = reply(msg);
-		return new JSONObject().put("message", msg).put("reply", rep);
+	public final Object post(Parameters params) throws HTTPException {
+		try {
+			JSONObject data = params.getJSONObject();
+			String msg = data.getString("message");
+			return new JSONObject().put("message", msg).put("reply", reply(msg));
+		} catch (Exception e) {
+			return error(e);
+		}
 	}
 }

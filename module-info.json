@@ -1,10 +1,10 @@
 {
-    "date": "2026-08-31 15:47:40",
+    "date": "2026-09-01 13:59:17",
     "name": "Chatbot",
     "format": "xml",
     "files": ["Chatbot.xml"],
     "repository": {"origin": {"uri": "https://github.com/simplicitesoftware/module-chatbot.git"}},
     "version": "6",
     "branch": "main",
-    "platform": "6.3.15-preview"
+    "platform": "6.3.16-preview"
 }

@@ -7,10 +7,6 @@
     return div.innerHTML;
   }
 
-  // Icons are inlined here (rather than loaded as separate .svg files) so the
-  // whole widget stays a single self-contained script. They use
-  // stroke/fill="currentColor" so they still pick up color from CSS
-  // (button text color, accent, etc.) just like the external-file version did.
   const ICON_CHAT = `<svg class="chatbot-icon chatbot-icon-chat" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 12c0-4.42 3.58-8 8-8s8 3.58 8 8-3.58 8-8 8c-1.13 0-2.2-.23-3.17-.66L4 20l1.02-4.5C4.38 14.5 4 13.29 4 12Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
   const ICON_CLOSE = `<svg class="chatbot-icon chatbot-icon-close" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
   const ICON_XSMALL = `<svg class="chatbot-icon chatbot-icon-xsmall" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
@@ -23,9 +19,10 @@
   function init(options) {
     const opts = Object.assign(
       {
-        title: "Chat",
-        subtitle: "",
-        greeting: "Hi! How can we help?",
+        title: $T("CHATBOT_TITLE"),
+        subtitle: $T("CHATBOT_SUBTITLE"),
+        greeting: $T("CHATBOT_GREETINGS"),
+        placeholder: $T("CHATBOT_PLACEHOLDER"),
         position: "right",
         accent: "#0F8B8D",
         unreadOnStart: 0
@@ -49,11 +46,11 @@
         </div>
         <div class="chatbot-messages" aria-live="polite"></div>
         <form class="chatbot-footer">
-          <textarea class="chatbot-input" rows="1" placeholder="Type a message…" aria-label="Message"></textarea>
+          <textarea class="chatbot-input" rows="1" placeholder="${escapeHtml(opts.placeholder)}" aria-label="Message"></textarea>
           <button class="chatbot-send-btn" type="submit" aria-label="Send message" disabled>${icon("send")}</button>
         </form>
       </div>
-      <button class="chatbot-launcher" type="button" aria-label="Open chat" aria-expanded="false">
+      <button class="chatbot-launcher" type="button" aria-label="${escapeHtml(opts.title)}" aria-expanded="false">
         ${icon("chat")}
         ${icon("close")}
         ${opts.unreadOnStart > 0 ? `<span class="chatbot-badge">${opts.unreadOnStart}</span>` : ""}
