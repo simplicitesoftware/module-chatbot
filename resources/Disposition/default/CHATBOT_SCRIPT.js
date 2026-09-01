@@ -9,7 +9,7 @@
 
     const ICON_CHAT = '<svg class="chatbot-icon chatbot-icon-chat" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 12c0-4.42 3.58-8 8-8s8 3.58 8 8-3.58 8-8 8c-1.13 0-2.2-.23-3.17-.66L4 20l1.02-4.5C4.38 14.5 4 13.29 4 12Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
     const ICON_CLOSE = '<svg class="chatbot-icon chatbot-icon-close" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-    const ICON_XSMALL = `<svg class="chatbot-icon chatbot-icon-xsmall" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+    const ICON_XSMALL = '<svg class="chatbot-icon chatbot-icon-xsmall" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
     const ICON_SEND = '<svg class="chatbot-icon chatbot-icon-send" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 10l14-7-5.5 14-2.5-5.5L3 10Z" fill="currentColor"/></svg>';
 
     function icon(name) {
