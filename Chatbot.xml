@@ -17,6 +17,8 @@
     },
     "maven": {
         "checkstyle": true,
+        "eslint": true,
+        "stylelint": true,
         "repositoryUrl": "public"
     }
 }]]></mdl_url>
