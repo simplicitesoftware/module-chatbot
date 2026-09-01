@@ -18,3 +18,10 @@ Javadoc
 mvn javadoc:javadoc
 ```
 
+Checkstyle (optional)
+---------------------
+
+``` text
+mvn checkstyle:check
+```
+
