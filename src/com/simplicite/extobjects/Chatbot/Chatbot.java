@@ -21,7 +21,7 @@ public class Chatbot extends com.simplicite.webapp.services.RESTServiceExternalO
 		// - etc.
 		return Tool.isEmpty(msg)
 			? "You said nothing :-("
-			: "At " + new java.util.Date().toString() + ", you said \"" + msg + "\"";
+			: "<i>At " + new java.util.Date().toString() + "</i>, you said \"<b>" + msg + "</b>\"";
 	}
 
 	@Override
